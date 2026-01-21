@@ -1,0 +1,799 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600&display=swap');
+
+:root{
+   --blue:#3498db;          /* Changed from pink to blue */
+   --dark-blue:#2980b9;     /* Added dark blue variant */
+   --light-blue:#a9cce3;    /* Added light blue variant */
+   --red:#e74c3c;           /* Updated red to a brighter shade */
+   --orange:#f39c12;
+   --green:#12f343;
+   --black:#333;
+   --white:#fff;
+   --light-color:#666;
+   --light-white:#ccc;
+   --light-bg:#f5f5f5;
+   --border:.2rem solid var(--black);
+   --box-shadow:0 .5rem 1.5rem rgba(0,0,0,.15);
+   --border-radius: 1rem;   /* Added consistent border radius */
+}
+
+*{
+   font-family: 'Rubik', sans-serif;
+   margin:0; padding:0;
+   box-sizing: border-box;
+   outline: none; border:none;
+   text-decoration: none;
+   transition:all .2s linear;
+}
+
+*::selection{
+   background-color: var(--blue);   /* Changed from pink to blue */
+   color:var(--white);
+}
+
+*::-webkit-scrollbar{
+   height: .5rem;
+   width: 1rem;
+}
+
+*::-webkit-scrollbar-track{
+   background-color: transparent;
+}
+
+*::-webkit-scrollbar-thumb{
+   background-color: var(--blue);   /* Changed from pink to blue */
+   border-radius: var(--border-radius);
+}
+
+html{
+   font-size: 62.5%;
+   overflow-x: hidden;
+   scroll-behavior: smooth;
+   scroll-padding-top: 6.5rem;
+}
+
+body{
+   background: var(--light-bg);
+}
+
+section{
+   padding:3rem 2rem;
+}
+
+.title{
+   text-align: center;
+   margin-bottom: 3rem;
+   color:var(--black);
+   text-transform: uppercase;
+   font-size: 4rem;
+   font-weight: 600;
+   position: relative;
+   padding-bottom: 1rem;
+}
+
+.title::after {
+   content: '';
+   position: absolute;
+   bottom: 0;
+   left: 50%;
+   transform: translateX(-50%);
+   width: 10rem;
+   height: .3rem;
+   background-color: var(--blue);
+}
+
+.btn,
+.delete-btn,
+.option-btn{
+   display: inline-block;
+   border-radius: var(--border-radius);
+   margin-top: 1rem;
+   font-size: 1.8rem;
+   color:var(--white);
+   cursor: pointer;
+   padding:1rem 3rem;
+   text-transform: capitalize;
+   box-shadow: var(--box-shadow);
+   transition: all 0.3s ease;
+}
+
+.message{
+   position: sticky;
+   top:0;
+   margin:0 auto;
+   max-width: 1200px;
+   background-color: var(--light-bg);
+   display: flex;
+   align-items: center;
+   padding:2rem;
+   gap:1.5rem;
+   z-index: 10000;
+   justify-content: space-between;
+   border-radius: var(--border-radius);
+}
+
+.message span{
+   color:var(--black);
+   font-size: 2rem;
+}
+
+.message i{
+   font-size: 2.5rem;
+   color:var(--red);
+   cursor: pointer;
+}
+
+.message i:hover{
+   transform: rotate(90deg);
+}
+
+.empty{
+   padding:1.5rem;
+   font-size: 2rem;
+   color:var(--red);
+   border:var(--border);
+   box-shadow: var(--box-shadow);
+   text-align: center;
+   background-color: var(--white);
+   border-radius: var(--border-radius);
+   text-transform: capitalize;
+}
+
+.btn{
+   background-color: var(--blue);   
+}
+
+.delete-btn{
+   background-color: var(--red);
+}
+
+.option-btn{
+   background-color: var(--green);
+}
+
+.btn:hover,
+.delete-btn:hover,
+.option-btn:hover{
+   background-color: var(--black);
+   transform: translateY(-3px);
+}
+
+@keyframes fadeIn{
+   0%{
+      transform: translateY(1rem);
+      opacity: 0;
+   }
+   100%{
+      transform: translateY(0);
+      opacity: 1;
+   }
+}
+
+.header{
+   position: sticky;
+   top:0; left:0; right:0;
+   z-index: 1000;
+   background-color: var(--white);
+   box-shadow: var(--box-shadow);
+}
+
+.header .flex{
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding:2rem;
+   max-width: 1200px;
+   margin:0 auto;
+   position: relative;
+}
+
+.header .flex .account-box{
+   position: absolute;
+   top:120%; right:2rem;
+   width: 33rem;
+   border-radius: var(--border-radius);
+   box-shadow: var(--box-shadow);
+   background-color: var(--white);
+   padding:2rem;
+   text-align: center;
+   border:var(--border);
+   display: none;
+   animation: fadeIn .2s linear;
+}
+
+.header .flex .account-box.active{
+   display: inline-block;
+}
+
+.header .flex .account-box p{
+   padding-bottom: 1rem;
+   font-size: 2rem;
+   color:var(--light-color);
+   line-height: 1.5;
+}
+
+.header .flex .account-box p span{
+   color:var(--blue);  
+   font-weight: 500;
+}
+
+.header .flex .account-box div{
+   font-size: 2rem;
+   margin-top: 2rem;
+   color:var(--light-color);
+}
+
+.header .flex .account-box div a{
+   color:var(--blue);   
+}
+
+.header .flex .account-box div a:hover{
+   text-decoration: underline;
+}
+
+.header .flex .icons div{
+   font-size: 2.5rem;
+   margin-left: 1.7rem;
+   cursor: pointer;
+   color:var(--black);
+}
+
+.header .flex .icons div:hover{
+   color:var(--blue);   
+}
+
+.header .flex .navbar a{
+   margin:0 1rem;
+   font-size: 2rem;
+   color:var(--light-color);
+}
+
+.header .flex .navbar a:hover{
+   text-decoration: underline;
+   color:var(--blue);   
+}
+
+.header .flex .logo{
+   font-size: 2.5rem;
+   color:var(--black);
+   font-weight: 600;
+}
+
+.header .flex .logo span{
+   color:var(--blue);   
+}
+
+#menu-btn{
+   display: none;
+}
+
+/* Dashboard styles with different color boxes */
+.dashboard .box-container{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(27rem, 1fr));
+   gap:2rem;
+   align-items: flex-start;
+   max-width: 1200px;
+   margin: 0 auto;
+}
+
+.dashboard .box-container .box{
+   text-align: center;
+   border: none;
+   background-color: var(--white);
+   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+   padding:3rem 2rem;
+   border-radius: 1rem;
+   transition: transform 0.3s ease;
+}
+
+.dashboard .box-container .box:hover {
+   transform: translateY(-5px);
+}
+
+/* Different color boxes for dashboard */
+.dashboard .box-container .box:nth-child(1){
+   background: linear-gradient(135deg, #3498db, #2980b9);
+   color: var(--white);
+}
+
+.dashboard .box-container .box:nth-child(2){
+   background: linear-gradient(135deg, #2ecc71, #27ae60);
+   color: var(--white);
+}
+
+.dashboard .box-container .box:nth-child(3){
+   background: linear-gradient(135deg, #e74c3c, #c0392b);
+   color: var(--white);
+}
+
+.dashboard .box-container .box:nth-child(4){
+   background: linear-gradient(135deg, #f39c12, #d35400);
+   color: var(--white);
+}
+
+.dashboard .box-container .box h3{
+   font-size: 4.5rem;
+   color: inherit;
+}
+
+.dashboard .box-container .box p{
+   padding:1.5rem;
+   border-radius: .8rem;
+   background-color: rgba(255, 255, 255, 0.2);
+   color: inherit;
+   border: none;
+   margin-top: 2rem;
+   font-size: 2rem;
+   font-weight: 500;
+}
+
+/* Modernized add products form */
+.add-products form{
+   max-width: 70rem;
+   border-radius: var(--border-radius);
+   background-color: var(--white);
+   border:none;
+   padding:3rem;
+   text-align: center;
+   margin:0 auto;
+   box-shadow: var(--box-shadow);
+}
+
+.add-products form h3{
+   font-size: 2.8rem;
+   text-transform: uppercase;
+   color:var(--black);
+   margin-bottom: 2rem;
+   position: relative;
+   padding-bottom: 1rem;
+}
+
+.add-products form h3::after {
+   content: '';
+   position: absolute;
+   bottom: 0;
+   left: 50%;
+   transform: translateX(-50%);
+   width: 10rem;
+   height: .3rem;
+   background-color: var(--blue);
+}
+
+.add-products form .box{
+   width: 100%;
+   margin:1.5rem 0;
+   font-size: 1.8rem;
+   color:var(--black);
+   border-radius: var(--border-radius);
+   background-color: var(--light-bg);
+   padding:1.5rem 1.8rem;
+   border:none;
+   transition: all 0.3s ease;
+}
+
+.add-products form .box:focus {
+   box-shadow: 0 0 0 2px var(--light-blue);
+}
+
+.add-products form textarea{
+   height: 15rem;
+   resize: none;
+}
+
+/* Show products - 4 per row */
+.show-products .box-container{
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+   gap:2rem;
+   align-items: stretch;
+   max-width: 1200px;
+   margin: 0 auto;
+}
+
+.show-products .box-container .box{
+   text-align: center;
+   padding:2rem;
+   border:none;
+   background-color: var(--white);
+   box-shadow: var(--box-shadow);
+   border-radius: var(--border-radius);
+   position: relative;
+   transition: all 0.3s ease;
+   height: 100%;
+   display: flex;
+   flex-direction: column;
+}
+
+.show-products .box-container .box:hover {
+   transform: translateY(-5px);
+}
+
+.show-products .box-container .box .image{
+   height: 30rem;
+   margin-bottom: 1rem;
+}
+
+.show-products .box-container .box .price{
+   background-color: var(--blue);   
+   position: absolute;
+   top:1rem; left:1rem;
+   border-radius: var(--border-radius);
+   color:var(--white);
+   padding:1rem;
+   font-size: 2rem;
+   font-weight: 500;
+}
+
+.show-products .box-container .box .name{
+   margin:1rem 0;
+   font-size: 2.2rem;
+   color:var(--black);
+   font-weight: 500;
+}
+
+.show-products .box-container .box .details{
+   line-height: 1.5;
+   color:var(--light-color);
+   font-size: 1.6rem;
+   padding:.5rem 0;
+   flex-grow: 1;
+}
+
+.update-product form{
+   max-width: 70rem;
+   border-radius: var(--border-radius);
+   background-color: var(--white);
+   border:none;
+   padding:3rem;
+   text-align: center;
+   margin:0 auto;
+   box-shadow: var(--box-shadow);
+}
+
+.update-product form h3{
+   font-size: 2.8rem;
+   text-transform: uppercase;
+   color:var(--black);
+   margin-bottom: 2rem;
+   position: relative;
+   padding-bottom: 1rem;
+}
+
+.update-product form h3::after {
+   content: '';
+   position: absolute;
+   bottom: 0;
+   left: 50%;
+   transform: translateX(-50%);
+   width: 10rem;
+   height: .3rem;
+   background-color: var(--blue);
+}
+
+.update-product form .box{
+   width: 100%;
+   margin:1.5rem 0;
+   font-size: 1.8rem;
+   color:var(--black);
+   border-radius: var(--border-radius);
+   background-color: var(--light-bg);
+   padding:1.5rem 1.8rem;
+   border:none;
+   transition: all 0.3s ease;
+}
+
+.update-product form .box:focus {
+   box-shadow: 0 0 0 2px var(--light-blue);
+}
+
+.update-product form textarea{
+   height: 15rem;
+   resize: none;
+}
+
+.update-product .image{
+   height: 30rem;
+   border:none;
+   border-radius: var(--border-radius);
+   object-fit: contain;
+   box-shadow: var(--box-shadow);
+}
+
+.placed-orders .box-container{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(33rem, 1fr));
+   gap:2rem;
+   align-items: flex-start;
+   max-width: 1200px;
+   margin: 0 auto;
+}
+
+.placed-orders .box-container .box{
+   padding:2.5rem;
+   border:none;
+   background-color: var(--white);
+   box-shadow: var(--box-shadow);
+   border-radius: var(--border-radius);
+   transition: all 0.3s ease;
+}
+
+.placed-orders .box-container .box:hover {
+   transform: translateY(-5px);
+}
+
+.placed-orders .box-container .box p{
+   margin-bottom: 1.5rem;
+   font-size: 2rem;
+   color:var(--light-color);
+   line-height: 1.5;
+}
+
+.placed-orders .box-container .box p span{
+   color:var(--blue);   
+   font-weight: 500;
+}
+
+.placed-orders .box-container .box form{
+   margin-top: 1.5rem;
+   text-align: center;
+}
+
+.placed-orders .box-container .box form select{
+   width: 100%;
+   padding:1.2rem 1.4rem;
+   font-size: 1.8rem;
+   color:var(--black);
+   border:none;
+   background-color: var(--light-bg);
+   border-radius: var(--border-radius);
+   margin:.5rem 0;
+}
+
+.users .box-container{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(33rem, 1fr));
+   gap:2rem;
+   align-items: flex-start;
+   max-width: 1200px;
+   margin: 0 auto;
+}
+
+.users .box-container .box{
+   padding:2.5rem;
+   border:none;
+   background-color: var(--white);
+   box-shadow: var(--box-shadow);
+   border-radius: var(--border-radius);
+   text-align: center;
+   transition: all 0.3s ease;
+}
+
+.users .box-container .box:hover {
+   transform: translateY(-5px);
+}
+
+.users .box-container .box p{
+   font-size: 2rem;
+   color:var(--light-color);
+   margin-bottom: 1.5rem;
+   line-height: 1.5;
+}
+
+.users .box-container .box p span{
+   color:var(--blue);   
+   font-weight: 500;
+}
+
+.users .box-container .box .delete-btn{
+   margin-top: 1rem;
+}
+
+.messages .box-container{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(33rem, 1fr));
+   gap:2rem;
+   align-items: flex-start;
+   max-width: 1200px;
+   margin: 0 auto;
+}
+
+.messages .box-container .box{
+   padding:2.5rem;
+   border:none;
+   background-color: var(--white);
+   box-shadow: var(--box-shadow);
+   border-radius: var(--border-radius);
+   transition: all 0.3s ease;
+}
+
+.messages .box-container .box:hover {
+   transform: translateY(-5px);
+}
+
+.messages .box-container .box p{
+   font-size: 2rem;
+   color:var(--light-color);
+   margin-bottom: 1.5rem;
+   line-height: 1.5;
+}
+
+.messages .box-container .box p span{
+   color:var(--blue);   
+   font-weight: 500;
+}
+
+/* Image Carousel Styles - Updated */
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  border-radius: var(--border-radius);
+}
+
+.carousel-container {
+  display: flex;
+  transition: transform 0.5s ease;
+  height: 100%;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel-slide img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 35px;
+  height: 35px;
+  background-color: rgba(52, 152, 219, 0.7);  /* Blue with opacity */
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.carousel-arrow:hover {
+  background-color: var(--blue);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-arrow.prev {
+  left: 10px;
+}
+
+.carousel-arrow.next {
+  right: 10px;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.carousel-dot.active {
+  background-color: white;
+  transform: scale(1.2);
+}
+
+/* Adjust the box layout */
+.box {
+  position: relative;
+  padding-top: 15px;
+}
+
+/* Move eye icon to better position with carousel */
+.box .fa-eye {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  z-index: 20;
+  background-color: rgba(52, 152, 219, 0.7);
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.box .fa-eye:hover {
+  background-color: var(--blue);
+  transform: scale(1.1);
+}
+
+/* Adjust price position */
+.box .price {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  z-index: 20;
+  box-shadow: var(--box-shadow);
+}
+
+@media (max-width:991px){
+   html{
+      font-size: 55%;
+   }
+}
+
+@media (max-width:768px){
+   #menu-btn{
+      display: inline-block;
+   }
+
+   .header .flex .navbar{
+      position: absolute;
+      top:99%; left:0; right:0;
+      background-color: var(--white);
+      border-top: var(--border);
+      border-bottom: var(--border);
+      clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+   }
+
+   .header .flex .navbar.active{
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+   }
+
+   .header .flex .navbar a{
+      margin:2rem;
+      display: block;
+   }
+   
+   /* Adjust product grid for smaller screens */
+   .show-products .box-container{
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+   }
+}
+
+@media (max-width:450px){
+   html{
+      font-size: 50%;
+   }
+
+   .title{
+      font-size: 3.5rem;
+   }
+   
+   /* Show only one product per row on very small screens */
+   .show-products .box-container{
+      grid-template-columns: 1fr;
+   }
+}
